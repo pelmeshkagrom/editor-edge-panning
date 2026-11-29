@@ -1,0 +1,35 @@
+{
+	"geode": "6.1.0",
+	"gd": {
+		"win": "2.2091",
+		"mac": "2.2091"
+	},
+	"id": "pelmeshkagrom.editor-edge-panning",
+	"name": "Editor Edge Panning",
+	"version": "v1.0.0",
+	"developer": "pelmeshkagrom",
+	"description": "Adds edge panning for the level editor camera.",
+	"tags": ["editor", "enhancement", "utility", "offline"],
+	"links": {
+		"community": "https://discord.gg/y8fqT5bP6c",
+		"source": "https://github.com/pelmeshkagrom/editor-edge-panning"
+	},
+	"settings": {
+		"edge-zone-size": {
+			"type": "float",
+			"name": "Edge Zone Size",
+			"description": "How close the cursor needs to be to the game window edges to start panning.",
+			"default": 2.0,
+			"min": 0.5,
+			"max": 10.0
+		},
+		"pan-speed": {
+			"type": "float",
+			"name": "Pan Speed",
+			"description": "How fast the editor camera moves.",
+			"default": 5.0,
+			"min": 0.05,
+			"max": 50.0
+		}
+	}
+}
