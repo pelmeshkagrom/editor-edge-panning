@@ -9,7 +9,7 @@
 
 Allows you to move the editor camera by hovering your cursor near the edges of the game window.
 
-Edge Zone Size and Pan Speed can be configured in the mod settings.
+Edge Zone Size, Pan Speed, and an optional Secondary Speed can be configured in the mod settings.
 
 ### Support
 Join the [Discord server](https://discord.gg/y8fqT5bP6c) for support & bug reports

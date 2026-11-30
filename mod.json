@@ -6,7 +6,7 @@
 	},
 	"id": "pelmeshkagrom.editor-edge-panning",
 	"name": "Editor Edge Panning",
-	"version": "v1.0.0",
+	"version": "v1.1.0",
 	"developer": "pelmeshkagrom",
 	"description": "Adds edge panning for the level editor camera.",
 	"tags": ["editor", "enhancement", "utility", "offline"],
@@ -15,6 +15,10 @@
 		"source": "https://github.com/pelmeshkagrom/editor-edge-panning"
 	},
 	"settings": {
+		"general-title": {
+			"type": "title",
+			"name": "General"
+		},
 		"edge-zone-size": {
 			"type": "float",
 			"name": "Edge Zone Size",
@@ -30,6 +34,33 @@
 			"default": 5.0,
 			"min": 0.05,
 			"max": 50.0
+		},
+		"secondary-speed-title": {
+			"type": "title",
+			"name": "Secondary Speed"
+		},
+		"enable-secondary-speed": {
+			"type": "bool",
+			"name": "Enable Secondary Speed",
+			"description": "Allows using a different pan speed while holding a modifier key.",
+			"default": false
+		},
+		"secondary-pan-speed": {
+			"type": "float",
+			"name": "Secondary Pan Speed",
+			"description": "How fast the editor camera moves while holding the modifier key.",
+			"default": 2.5,
+			"min": 0.05,
+			"max": 50.0,
+			"enable-if": "enable-secondary-speed"
+		},
+		"secondary-speed-modifier": {
+			"type": "string",
+			"name": "Modifier Key",
+			"description": "Which key to hold to use the secondary pan speed.",
+			"one-of": ["Shift", "Ctrl", "Alt"],
+			"default": "Shift",
+			"enable-if": "enable-secondary-speed"
 		}
 	}
 }

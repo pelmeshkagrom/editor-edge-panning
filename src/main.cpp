@@ -3,10 +3,28 @@
 
 using namespace geode::prelude;
 
+enum class PanModifier {
+	Shift,
+	Control,
+	Alt
+};
+
 class $modify(EdgePanEditorUI, EditorUI) {
 	struct Fields {
 		float m_edgeOffset = Mod::get()->getSettingValue<float>("edge-zone-size");
 		float m_panSpeed = Mod::get()->getSettingValue<float>("pan-speed");
+
+		bool m_secondarySpeedEnabled = Mod::get()->getSettingValue<bool>("enable-secondary-speed");
+		float m_secondarySpeed = Mod::get()->getSettingValue<float>("secondary-pan-speed");
+		PanModifier m_secondarySpeedKey = []() -> PanModifier {
+			std::string secondarySpeedKey = Mod::get()->getSettingValue<std::string>("secondary-speed-modifier");
+			if(secondarySpeedKey == "Ctrl") {
+				return PanModifier::Control;
+			} else if(secondarySpeedKey == "Alt") {
+				return PanModifier::Alt;
+			}
+			return PanModifier::Shift;
+		}();
 
 		CCRect m_leftRect;
 		CCRect m_rightRect;
@@ -39,24 +57,43 @@ class $modify(EdgePanEditorUI, EditorUI) {
 		if(m_editorLayer->m_playbackMode == PlaybackMode::Playing) return;
 
 		auto fields = m_fields.self();
+		auto kbd = CCKeyboardDispatcher::get();
+
 		auto mousePos = getMousePos();
 		auto delta = CCPoint{0.0f, 0.0f};
+		auto panSpeed = fields->m_panSpeed;
+
+		if(fields->m_secondarySpeedEnabled) {
+			bool modifierPressed = false;
+			switch(fields->m_secondarySpeedKey) {
+				case PanModifier::Shift:
+					modifierPressed = kbd->getShiftKeyPressed();
+					break;
+				case PanModifier::Control:
+					modifierPressed = kbd->getControlKeyPressed();
+					break;
+				case PanModifier::Alt:
+					modifierPressed = kbd->getAltKeyPressed();
+					break;
+			}
+			if(modifierPressed) panSpeed = fields->m_secondarySpeed;
+		}
 
 		if(fields->m_leftRect.containsPoint(mousePos)) {
-			delta.x += fields->m_panSpeed;
+			delta.x += panSpeed;
 		}
 		if(fields->m_rightRect.containsPoint(mousePos)) {
-			delta.x -= fields->m_panSpeed;
+			delta.x -= panSpeed;
 		}
 		if(fields->m_topRect.containsPoint(mousePos)) {
-			delta.y -= fields->m_panSpeed;
+			delta.y -= panSpeed;
 		}
 		if(fields->m_bottomRect.containsPoint(mousePos)) {
-			delta.y += fields->m_panSpeed;
+			delta.y += panSpeed;
 		}
 
 		if(!delta.isZero()) {
-			if(auto handlers = CCKeyboardDispatcher::get()->m_pHandlers) {
+			if(auto handlers = kbd->m_pHandlers) {
 				if(handlers->count() > 0) {
 					auto lastDelegate = static_cast<CCKeyboardHandler*>(handlers->lastObject())->getDelegate();
 					if(typeinfo_cast<EditorUI*>(lastDelegate) || typeinfo_cast<EditorWindowPopup*>(lastDelegate)) {
